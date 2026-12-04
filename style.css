@@ -310,3 +310,123 @@ video {
     border-radius: 6px;
     margin-bottom: 16px;
 }
+
+/* ===================================================
+   CV timeline (about.html)
+   =================================================== */
+
+.cv-section {
+    margin-top: 64px;
+}
+
+.cv-kicker {
+    color: #00B4D8;
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.cv-heading {
+    color: #F0F4F8;
+    font-size: 1.4rem;
+    margin-bottom: 28px;
+}
+
+.timeline {
+    list-style: none;
+    position: relative;
+    padding-left: 28px;
+}
+
+/* the vertical line */
+.timeline::before {
+    content: "";
+    position: absolute;
+    left: 5px;
+    top: 8px;
+    bottom: 8px;
+    width: 1px;
+    background: #1B2E42;
+}
+
+.timeline-item {
+    position: relative;
+    padding-bottom: 36px;
+}
+
+.timeline-item:last-child {
+    padding-bottom: 0;
+}
+
+/* the dot on the line */
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -28px;
+    top: 7px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #0D1B2A;
+    border: 2px solid #3D5470;
+}
+
+.timeline-item:first-child::before,
+.timeline-item--current::before {
+    border-color: #00B4D8;
+    box-shadow: 0 0 0 4px rgba(0, 180, 216, 0.15);
+}
+
+.timeline-date {
+    font-size: 0.82rem;
+    color: #8BA3B8;
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 2px;
+}
+
+.timeline-item h4 {
+    color: #F0F4F8;
+    font-size: 1.1rem;
+    line-height: 1.4;
+}
+
+.timeline-place {
+    font-size: 0.9rem;
+    color: #00B4D8;
+    margin-bottom: 8px;
+}
+
+.timeline-item .tag-row {
+    margin-bottom: 8px;
+}
+
+.timeline-link {
+    font-size: 0.88rem;
+}
+
+.timeline-link::after {
+    content: "  \2192";
+}
+
+.toolkit {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 10px 20px;
+}
+
+.toolkit dt {
+    color: #8BA3B8;
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+    padding-top: 2px;
+}
+
+.toolkit dd {
+    color: #CBD5E1;
+}
+
+@media (max-width: 520px) {
+    .toolkit { grid-template-columns: 1fr; gap: 2px; }
+    .toolkit dd { margin-bottom: 10px; }
+}
