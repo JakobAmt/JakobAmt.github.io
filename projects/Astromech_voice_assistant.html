@@ -58,27 +58,37 @@
 
         <hr class="divider">
 
-        <h3>System Flowchart</h3>
+        <h3>Functions</h3>
         <p>
-            &bull; The raspberry pi is listening for the wakeword: "Hey R2"<br>
-            &bull; Thens plays a sound effect when wakeword is detected, then starting to listening for a command or question.<br>
-            &bull; Using Text-to-Speech (TTS) and sends the question to Gemini API<br>
-            &bull; Gemini sends a response over to ElevenLabs Voice Text to Speech API<br>
-            &bull; Finally, the systems plays the response audio through the speaker.<br>
+            &bull; <strong>Voice control:</strong> The astromech listens for the wake word "Hey R2-D2", detected locally on the Raspberry Pi, and then takes a spoken command or question. A button in the web interface can also start a conversation. It remembers what you've said, so you can ask follow-up questions, and "Thanks R2" ends the chat.<br>
+            &bull; <strong>Commands and AI:</strong> Time, date, weather (OpenWeatherMap API), timers and system status are handled directly on the Raspberry Pi. Everything else is answered by Google Gemini, with a cheeky astromech personality.<br>
+            &bull; <strong>OLED display:</strong> While idle, it shows the local time, system information such as uptime, CPU usage and temperature, the address of the web interface, and animations. When answering, it writes out the response page by page.<br>
+            &bull; <strong>Status light:</strong> The RGB LED in the dome shows its state: blue for idle, green for listening, yellow for thinking and red for answering. The light breathes, fades between colours and blinks for timers and errors.<br>
+            &bull; <strong>Web interface:</strong> A locally hosted control panel lets you type prompts instead of talking, change LED colours, brightness and speed, and see system status and the conversation.<br>
+            &bull; <strong>Always ready:</strong> Starts automatically when the Raspberry Pi boots, and recovers by itself if the program crashes or the microphone disconnects.<br>
+            &bull; <strong>In progress:</strong> AI-generated voice (ElevenLabs), dome movement with the servo, a camera and a better microphone position.
         </p>
 
         <hr class="divider">
-        
-        <h3>Other Functions of the Astromech</h3>
+
+        <h3>Technology</h3>
         <p>
-            &bull; Responds to any type of question or request with the gemini<br>
-            &bull; Plays random sound effects when the wakeword is detected<br>
-            &bull; Displays animations on a 0.96" OLED screen<br>
-            &bull; Different LED light patterns based on the status of the system<br>
-            &bull; Rasberry hosts a local website for monitoring and control <br> 
+            &bull; <strong>Raspberry Pi 5:</strong> A small single-board computer that runs the whole astromech, from voice and AI to the lights, display and web interface.<br>
+            &bull; <strong>Python:</strong> The programming language all the software is written in.<br>
+            &bull; <strong>sherpa-onnx:</strong> An offline speech toolkit that listens for the wake word "Hey R2-D2" directly on the Raspberry Pi, without sending any sound to the internet.<br>
+            &bull; <strong>Silero VAD:</strong> A small voice activity detection model that notices when you start and stop talking, so the astromech knows when your question is finished.<br>
+            &bull; <strong>Google Speech Recognition:</strong> Turns the recorded question into text.<br>
+            &bull; <strong>Google Gemini:</strong> The AI language model that answers open questions, with a cheeky astromech personality.<br>
+            &bull; <strong>OpenWeatherMap:</strong> An online weather service that provides current weather for any city.<br>
+            &bull; <strong>Flask:</strong> A lightweight Python web framework that hosts the control panel on the local network.<br>
+            &bull; <strong>gpiozero:</strong> A Python library for controlling the Raspberry Pi's pins, used for the LEDs and the button.<br>
+            &bull; <strong>SSD1306 OLED:</strong> The 0.96 inch 128&times;64 pixel display, connected over I2C, which shows the clock, system information, animations and answers.<br>
+            &bull; <strong>systemd:</strong> The Linux service manager that starts the astromech automatically on boot and restarts it if it crashes.<br>
+            &bull; <strong>3D printing:</strong> The 22 cm astromech body is 3D printed and houses all the electronics.
         </p>
 
         <hr class="divider">
+       
         <h3>Gallery</h3>
         <p>Press on the images to view them in full size:</p>
         <div class="project-gallery">
