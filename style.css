@@ -430,3 +430,166 @@ video {
     .toolkit { grid-template-columns: 1fr; gap: 2px; }
     .toolkit dd { margin-bottom: 10px; }
 }
+
+/* ===================================================
+   Project page building blocks (glance, feature cards, callout)
+   =================================================== */
+
+.project-intro {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 28px;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.project-intro img {
+    width: 100%;
+    border-radius: 6px;
+    border: 1px solid #1B2E42;
+    display: block;
+}
+
+.glance {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 28px 0 8px;
+}
+
+.glance div {
+    background: #142236;
+    border: 1px solid #1B2E42;
+    border-radius: 6px;
+    padding: 14px 12px;
+    text-align: center;
+}
+
+.glance strong {
+    display: block;
+    color: #F0F4F8;
+    font-size: 1.35rem;
+    line-height: 1.2;
+}
+
+.glance span {
+    font-size: 0.8rem;
+    color: #8BA3B8;
+}
+
+.section-kicker {
+    color: #00B4D8;
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+}
+
+.content h3 {
+    color: #F0F4F8;
+    font-size: 1.4rem;
+    margin-bottom: 18px;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+}
+
+.feature {
+    background: #142236;
+    border: 1px solid #1B2E42;
+    border-radius: 6px;
+    padding: 16px 18px;
+}
+
+.feature h4 {
+    color: #F0F4F8;
+    font-size: 1rem;
+    margin-bottom: 4px;
+}
+
+.feature p {
+    font-size: 0.92rem;
+    margin-bottom: 0;
+}
+
+.status-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    margin-top: 8px;
+    font-size: 0.85rem;
+}
+
+.status-row span::before {
+    content: "";
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    margin-right: 6px;
+    background: var(--dot);
+    box-shadow: 0 0 6px var(--dot);
+}
+
+.callout {
+    border-left: 3px solid #00B4D8;
+    background: #142236;
+    border-radius: 0 6px 6px 0;
+    padding: 18px 20px;
+    margin: 8px 0;
+}
+
+.callout p:last-child { margin-bottom: 0; }
+
+.callout .result {
+    display: flex;
+    gap: 24px;
+    margin: 12px 0;
+}
+
+.callout .result strong {
+    display: block;
+    color: #F0F4F8;
+    font-size: 1.5rem;
+    line-height: 1.2;
+}
+
+.callout .result span {
+    font-size: 0.82rem;
+    color: #8BA3B8;
+}
+
+.roadmap {
+    list-style: none;
+}
+
+.roadmap li {
+    padding: 4px 0 4px 26px;
+    position: relative;
+}
+
+.roadmap li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 12px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 2px solid #3D5470;
+}
+
+.roadmap li.done::before {
+    background: #00B4D8;
+    border-color: #00B4D8;
+}
+
+@media (max-width: 640px) {
+    .project-intro { grid-template-columns: 1fr; }
+    .project-intro img { max-width: 240px; margin: 0 auto; }
+    .glance { grid-template-columns: repeat(2, 1fr); }
+    .feature-grid { grid-template-columns: 1fr; }
+}
