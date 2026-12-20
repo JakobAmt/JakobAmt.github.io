@@ -38,59 +38,140 @@
         <a class="back-link" href="../projects.html">Back to Projects</a>
 
         <h1>Astromech Voice Assistant</h1>
-        <p class="subtitle">An interactive voice assistant inspired by R2D2 Astromech Droid.</p>
+        <p class="subtitle">A desk companion inspired by R2-D2, running on a Raspberry Pi 5.</p>
 
         <div class="tag-row">
-            <span class="tag">Voice Recognition</span>
-            <span class="tag">Natural Language Processing</span>
             <span class="tag">Python</span>
-            <span class="tag">APIs</span>
             <span class="tag">Raspberry Pi</span>
+            <span class="tag">Speech Recognition</span>
+            <span class="tag">AI APIs</span>
             <span class="tag">Electronics</span>
+            <span class="tag">3D Printing</span>
         </div>
 
-        <p>A AI-powered voice assistant built inside a 22cm tall 3D-printed custom astromech model, 
-            running on a Raspberry Pi 5. The project combines hardware electronics,
-            mechanical design, and AI APIs to create a desktop companion that responds to voice commands, 
-            displays animations, and reacts to its requests with lights and sound.</p>
-        <p> For the 3D printed design it was done by using a finished model from Printables: <a href="https://www.printables.com/model/676130-astromech-droid" target="_blank" rel="noopener">R2D2 Astromech Droid Link</a>. The model however has been modified by me to have a servo mount inside the head, and holes for RGB Diodes and USB-C connector. Additional parts were also added for mounting the Raspberry Pi and speaker.</p>
+        <div class="project-intro">
+            <img src="../pictures/Astromech_heropicture.png" alt="The 3D-printed astromech voice assistant">
+            <div>
+                <p>An AI-powered voice assistant built inside a 22 cm tall, 3D-printed astromech. You talk to it, and it answers on its screen, shows how it's doing with a status light, and can also be controlled from a web page.</p>
+                <p>The body is based on the <a href="https://www.printables.com/model/676130-astromech-droid" target="_blank" rel="noopener">Astromech Droid model on Printables</a>, which I modified with a servo mount in the head, holes for the RGB LED and USB-C connector, and mounts for the Raspberry Pi and speaker.</p>
+            </div>
+        </div>
 
+        <div class="glance">
+            <div><strong>22 cm</strong><span>3D-printed body</span></div>
+            <div><strong>~0.4 s</strong><span>wake word reaction</span></div>
+            <div><strong>Offline</strong><span>wake word detection</span></div>
+            <div><strong>1</strong><span>program runs it all</span></div>
+        </div>
 
         <hr class="divider">
 
+        <p class="section-kicker">What it does</p>
         <h3>Functions</h3>
-        <p>
-            &bull; <strong>Voice control:</strong> The astromech listens for the wake word "Hey R2-D2", detected locally on the Raspberry Pi, and then takes a spoken command or question. A button in the web interface can also start a conversation. It remembers what you've said, so you can ask follow-up questions, and "Thanks R2" ends the chat.<br>
-            &bull; <strong>Commands and AI:</strong> Time, date, weather (OpenWeatherMap API), timers and system status are handled directly on the Raspberry Pi. Everything else is answered by Google Gemini, with a cheeky astromech personality.<br>
-            &bull; <strong>OLED display:</strong> While idle, it shows the local time, system information such as uptime, CPU usage and temperature, the address of the web interface, and animations. When answering, it writes out the response page by page.<br>
-            &bull; <strong>Status light:</strong> The RGB LED in the dome shows its state: blue for idle, green for listening, yellow for thinking and red for answering. The light breathes, fades between colours and blinks for timers and errors.<br>
-            &bull; <strong>Web interface:</strong> A locally hosted control panel lets you type prompts instead of talking, change LED colours, brightness and speed, and see system status and the conversation.<br>
-            &bull; <strong>Always ready:</strong> Starts automatically when the Raspberry Pi boots, and recovers by itself if the program crashes or the microphone disconnects.<br>
-            &bull; <strong>In progress:</strong> AI-generated voice (ElevenLabs), dome movement with the servo, a camera and a better microphone position.
-        </p>
+        <div class="feature-grid">
+            <div class="feature">
+                <h4>Voice control</h4>
+                <p>Say "Hey R2-D2" and ask anything. It remembers the chat for follow-up questions, and "Thanks R2" ends it.</p>
+            </div>
+            <div class="feature">
+                <h4>Commands and AI</h4>
+                <p>Time, weather, timers and system status run on the Pi itself. Everything else goes to Google Gemini, with a cheeky personality.</p>
+            </div>
+            <div class="feature">
+                <h4>OLED display</h4>
+                <p>Shows the clock, system info, its web address and animations while idle, and writes out each answer page by page.</p>
+            </div>
+            <div class="feature">
+                <h4>Status light</h4>
+                <p>The RGB LED in the dome breathes and fades between states, and blinks for timers and errors.</p>
+                <div class="status-row">
+                    <span style="--dot:#3b6cff">Idle</span>
+                    <span style="--dot:#22e06b">Listening</span>
+                    <span style="--dot:#ffb020">Thinking</span>
+                    <span style="--dot:#ff3b3b">Answering</span>
+                </div>
+            </div>
+            <div class="feature">
+                <h4>Web control panel</h4>
+                <p>Type to it instead of talking, start a conversation with a button, tune the LED colours and see system status.</p>
+            </div>
+            <div class="feature">
+                <h4>Always ready</h4>
+                <p>Starts when the Pi boots, and recovers by itself if the program crashes or the microphone disconnects.</p>
+            </div>
+        </div>
 
         <hr class="divider">
 
+        <p class="section-kicker">Problem solving</p>
+        <h3>Why couldn't it hear me?</h3>
+        <div class="callout">
+            <p>The wake word worked on my desk, but rarely once the robot was assembled. I suspected the head was blocking the sound, so I recorded the same phrase with the head on and off and ran the detector on both.</p>
+            <div class="result">
+                <div><strong>0 / 6</strong><span>detected, head on</span></div>
+                <div><strong>4 / 4</strong><span>detected, head off</span></div>
+            </div>
+            <p>The recordings showed that the shell made the frequencies above roughly 600 Hz, where most of the detail in speech is, 5&ndash;11 times weaker. The fix is mechanical, not software: a new microphone on a cable, mounted in foam behind a hole in the shell.</p>
+        </div>
+
+        <hr class="divider">
+
+        <p class="section-kicker">Under the hood</p>
         <h3>Technology</h3>
-        <p>
-            &bull; <strong>Raspberry Pi 5:</strong> A small single-board computer that runs the whole astromech, from voice and AI to the lights, display and web interface.<br>
-            &bull; <strong>Python:</strong> The programming language all the software is written in.<br>
-            &bull; <strong>sherpa-onnx:</strong> An offline speech toolkit that listens for the wake word "Hey R2-D2" directly on the Raspberry Pi, without sending any sound to the internet.<br>
-            &bull; <strong>Silero VAD:</strong> A small voice activity detection model that notices when you start and stop talking, so the astromech knows when your question is finished.<br>
-            &bull; <strong>Google Speech Recognition:</strong> Turns the recorded question into text.<br>
-            &bull; <strong>Google Gemini:</strong> The AI language model that answers open questions, with a cheeky astromech personality.<br>
-            &bull; <strong>OpenWeatherMap:</strong> An online weather service that provides current weather for any city.<br>
-            &bull; <strong>Flask:</strong> A lightweight Python web framework that hosts the control panel on the local network.<br>
-            &bull; <strong>gpiozero:</strong> A Python library for controlling the Raspberry Pi's pins, used for the LEDs and the button.<br>
-            &bull; <strong>SSD1306 OLED:</strong> The 0.96 inch 128&times;64 pixel display, connected over I2C, which shows the clock, system information, animations and answers.<br>
-            &bull; <strong>systemd:</strong> The Linux service manager that starts the astromech automatically on boot and restarts it if it crashes.<br>
-            &bull; <strong>3D printing:</strong> The 22 cm astromech body is 3D printed and houses all the electronics.
-        </p>
+        <dl class="toolkit">
+            <dt>Computer</dt>
+            <dd><strong>Raspberry Pi 5</strong> runs everything, from voice and AI to the lights, display and web page.</dd>
+            <dt>Language</dt>
+            <dd><strong>Python</strong>, with all parts running as one program.</dd>
+            <dt>Wake word</dt>
+            <dd><strong>sherpa-onnx</strong> listens for "Hey R2-D2" on the Pi itself, without sending sound to the internet.</dd>
+            <dt>Speech</dt>
+            <dd><strong>Silero VAD</strong> detects when you stop talking, and <strong>Google Speech Recognition</strong> turns your question into text.</dd>
+            <dt>AI</dt>
+            <dd><strong>Google Gemini</strong> answers open questions.</dd>
+            <dt>Weather</dt>
+            <dd><strong>OpenWeatherMap</strong> provides current weather for any city.</dd>
+            <dt>Web</dt>
+            <dd><strong>Flask</strong> hosts the control panel on the local network.</dd>
+            <dt>Hardware</dt>
+            <dd><strong>gpiozero</strong> drives the LEDs and button, and the 128&times;64 <strong>SSD1306 OLED</strong> is connected over I2C.</dd>
+            <dt>Startup</dt>
+            <dd><strong>systemd</strong> starts it on boot and restarts it after a crash.</dd>
+        </dl>
 
         <hr class="divider">
-       
-        <h3>Gallery</h3>
-        <p>Press on the images to view them in full size:</p>
+
+        <p class="section-kicker">Parts</p>
+        <h3>Hardware</h3>
+        <div class="tag-row">
+            <span class="tag">Raspberry Pi 5</span>
+            <span class="tag">0.96" OLED display</span>
+            <span class="tag">RGB LED</span>
+            <span class="tag">Red LED</span>
+            <span class="tag">USB microphone</span>
+            <span class="tag">USB speaker</span>
+            <span class="tag">Servo motor</span>
+            <span class="tag">3D-printed body</span>
+        </div>
+
+        <hr class="divider">
+
+        <p class="section-kicker">Next steps</p>
+        <h3>Roadmap</h3>
+        <ul class="roadmap">
+            <li class="done">One main program, auto-start and web control panel</li>
+            <li class="done">Offline wake word</li>
+            <li>New microphone mounted behind the shell</li>
+            <li>Voice through ElevenLabs, with the LED pulsing to the speech</li>
+            <li>Dome movement with the servo</li>
+            <li>Camera in the dome: "What am I holding?"</li>
+        </ul>
+
+        <hr class="divider">
+
+        <p class="section-kicker">Gallery</p>
+        <h3>Pictures</h3>
+        <p>Click an image to view it full size.</p>
         <div class="project-gallery">
             <img src="../pictures/r2d2 exploded diagram.png" alt="3D model of the Astromech" style="width: 75%;">
             <img src="../pictures/astromech control panel screenshot.png" alt="Astromech in action" style="width: 75%;">
@@ -99,13 +180,12 @@
 
         <hr class="divider">
 
-        <h3>Thoughts and Reflections</h3>
-        <p>This is a very beginner friendly project to get your hands on everything from RaspberryPi, small electronics,
-        and API integration. This can also be built futher upon with more APIs, a camera for computer vision or other sensors and actuators.
-        Additionally this can also be created into other forms, such as bust of Alfred Pennyworth (Batmans Butler) which im considering if I make a V2.
-        </p>
+        <p class="section-kicker">Reflections</p>
+        <h3>Thoughts</h3>
+        <p>This is a beginner-friendly way to get hands-on with the Raspberry Pi, small electronics and API integration, and it's easy to build further with more APIs, a camera for computer vision, or other sensors and actuators.</p>
+        <p>The same idea could also take other forms, such as a bust of Alfred Pennyworth, Batman's butler, which I'm considering for a future version.</p>
 
-        <p>If you want to check out the project for yourself and built your own, you can find the source code below:</p>
+        <p>Want to build your own? The source code and 3D model are here:</p>
         <div class="project-links">
             <a href="https://github.com/JakobAmt/R2D2-Voice-Assistant" target="_blank" rel="noopener">Astromech GitHub Repository</a> 
             <a href="https://www.printables.com/model/676130-astromech-droid" target="_blank" rel="noopener">3D Model</a> 
