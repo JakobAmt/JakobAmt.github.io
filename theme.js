@@ -1,11 +1,10 @@
-// Color theme switch: blue (default), dark grey, dark red.
+// Color theme switch: blue (default) and dark (grey with red).
 // Load it in <head> WITHOUT defer, so the saved theme is applied before the page is drawn.
 // The colors themselves are at the top of style.css.
 (() => {
   const THEMES = [
     { id: 'blue', label: 'blue' },
-    { id: 'grey', label: 'dark grey' },
-    { id: 'red',  label: 'dark red' }
+    { id: 'dark', label: 'dark grey and red' }
   ];
   const KEY = 'theme';
   const root = document.documentElement;
@@ -18,7 +17,10 @@
     try { localStorage.setItem(KEY, id); } catch { /* theme just won't be remembered */ }
   }
 
-  let index = Math.max(0, THEMES.findIndex(t => t.id === load()));
+  // The dark theme used to be two, 'grey' and 'red'; visitors may still have those saved
+  let saved = load();
+  if (saved === 'grey' || saved === 'red') saved = 'dark';
+  let index = Math.max(0, THEMES.findIndex(t => t.id === saved));
   root.dataset.theme = THEMES[index].id;
 
   document.addEventListener('DOMContentLoaded', () => {
