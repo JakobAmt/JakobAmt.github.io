@@ -5,7 +5,7 @@
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // ---- Tweakables ----
-  const COLOR      = 'rgba(50, 209, 230, 0.27)'; // line colour + opacity
+  // Line colour + opacity is --flow in style.css, one per theme
   const LINE_WIDTH = 1.2;
   const CELL       = 8;        // grid resolution in px (smaller = smoother lines, more CPU)
   const SCALE      = 0.0025;   // terrain zoom (smaller = bigger blobs)
@@ -13,6 +13,11 @@
   const MORPH      = 0.00002;  // how fast the shapes change shape (per ms)
   const PAN        = 2;        // sideways drift in px per second
   const FPS        = 30;       // motion is slow, so 30 fps is plenty and saves battery
+
+  let color;
+  function readColor() {
+    color = getComputedStyle(document.documentElement).getPropertyValue('--flow').trim();
+  }
 
   // ---- 3D Perlin noise (x, y, time) ----
   const p = new Uint8Array(512);
@@ -96,7 +101,7 @@
 
     // 2. Trace contour lines with marching squares
     ctx.clearRect(0, 0, W, H);
-    ctx.strokeStyle = COLOR;
+    ctx.strokeStyle = color;
     ctx.lineWidth = LINE_WIDTH;
     ctx.lineCap = 'round';
     ctx.beginPath();
@@ -142,6 +147,12 @@
     }, 150);
   });
 
+  window.addEventListener('themechange', () => {
+    readColor();
+    if (reduceMotion) render(0);
+  });
+
+  readColor();
   resize();
   if (reduceMotion) render(0);
   else requestAnimationFrame(frame);
