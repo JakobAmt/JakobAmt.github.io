@@ -38,45 +38,52 @@
             <span class="tag">Computer Vision</span>
         </div>
 
-        <p>A real-time control system that keeps a ball balanced at a target position on a tilting platform, driven by a PID controller and a computer-vision pipeline for position tracking.</p>
+        <iframe class="project-video" src="https://www.youtube.com/embed/c5nhp6Jgblc?si=avjd4Lc5rb2Nlgzs" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
-        <p>The platform is actuated by three servos, giving it two degrees of tilt freedom. An overhead camera tracks the ball's position in real time, feeding coordinates into a PID loop that continuously adjusts platform angle to drive the ball toward a target point.</p>
+        <p>A platform that tilts to keep a ball balanced at a target position. A camera tracks the ball, and a PID controller adjusts the platform in real time.</p>
 
-        <hr class="divider">
-
-        <h3>Project Demo</h3>
-        <iframe width="560" height="315" src="https://www.youtube.com/embed/c5nhp6Jgblc?si=avjd4Lc5rb2Nlgzs" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-
-        <hr class="divider">
-
-        <h3>System Overview</h3>
-        <p>
-            &bull; Webcamera detects the green ball's position<br>
-            &bull; The balls position is fed into a PID controller<br>
-            &bull; The PID controller outputs a target angle for the platform<br>
-            &bull; The platform is actuated by three servos to achieve the target angle<br>
-            &bull; The complete system keeps the ball balanced at a target position in real time <br>
-            &bull; A Matlab Gui shows the balls position and expected position in realtime x and y plots. Showing overshoots and other dynamics of the system.
-        </p>
-
-        <hr class="divider">
-
-        <h3>Gallery</h3>
-
-        <div class="image-container">
-            <img src="../pictures/Screenshot of system3dof.png" alt="Computer vision tracking overlay on the ball">
+        <div class="glance">
+            <div><strong>3</strong><span>servos</span></div>
+            <div><strong>2</strong><span>tilt directions</span></div>
+            <div><strong>Webcam</strong><span>tracks the ball</span></div>
+            <div><strong>Live</strong><span>position plots</span></div>
         </div>
 
-        
+        <hr class="divider">
 
+        <p class="section-kicker">How it works</p>
+        <h3>From camera to platform</h3>
+        <div class="feature-grid">
+            <div class="feature">
+                <h4>1. See</h4>
+                <p>An overhead webcam finds the green ball's position.</p>
+            </div>
+            <div class="feature">
+                <h4>2. Decide</h4>
+                <p>The PID controller compares it with the target and works out how much to tilt.</p>
+            </div>
+            <div class="feature">
+                <h4>3. Move</h4>
+                <p>Three servos tilt the platform to that angle, and the loop repeats.</p>
+            </div>
+            <div class="feature">
+                <h4>Watch it live</h4>
+                <p>A MATLAB window plots actual and expected position in x and y, so overshoot is easy to spot.</p>
+            </div>
+        </div>
 
+        <hr class="divider">
+
+        <p class="section-kicker">Gallery</p>
+        <h3>Pictures</h3>
+        <p>Click an image to view it full size.</p>
         <div class="project-gallery">
-            <img src="../pictures/ballbalancer picture.jpg" alt="3-servo tilting platform">
-            
+            <img src="../pictures/ballbalancer picture.jpg" alt="Ball on the 3-servo tilting platform">
+            <img src="../pictures/Screenshot of system3dof.png" alt="Camera tracking of the ball next to live position plots">
         </div>
 
         <div class="project-links">
-            <a href="https://youtube.com" target="_blank" rel="noopener">Watch on YouTube</a>
+            <a href="https://www.youtube.com/watch?v=c5nhp6Jgblc" target="_blank" rel="noopener">Watch on YouTube</a>
         </div>
 
         <hr class="divider">
@@ -84,5 +91,27 @@
         <footer>Made in Norway</footer>
     </div>
 
+<!-- Gallery viewer -->
+<script>
+    const lightbox = document.createElement('div');
+    lightbox.className = 'lightbox';
+    const lightboxImg = document.createElement('img');
+    lightbox.appendChild(lightboxImg);
+    document.body.appendChild(lightbox);
+
+    document.querySelectorAll('.project-gallery img').forEach(img => {
+        img.addEventListener('click', () => {
+            lightboxImg.src = img.src;
+            lightboxImg.alt = img.alt;
+            lightbox.classList.add('open');
+        });
+    });
+
+    lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') lightbox.classList.remove('open');
+    });
+</script>
+
 </body>
-</html>
+</html>

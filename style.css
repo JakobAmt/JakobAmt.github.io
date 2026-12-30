@@ -593,3 +593,31 @@ video {
     .glance { grid-template-columns: repeat(2, 1fr); }
     .feature-grid { grid-template-columns: 1fr; }
 }
+
+/* Embedded demo videos: full width, and scale down on phones */
+.project-video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 6px;
+    margin-bottom: 20px;
+}
+
+/* Tuning table (self-balancing robot) */
+.pid-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+    font-size: 0.92rem;
+}
+
+.pid-table th,
+.pid-table td {
+    text-align: left;
+    padding: 8px 10px;
+    border-bottom: 1px solid #1B2E42;
+}
+
+.pid-table th { color: #8BA3B8; }
+
+.content ul:not(.roadmap) { padding-left: 20px; }

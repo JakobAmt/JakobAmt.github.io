@@ -38,30 +38,53 @@
             <span class="tag">OpenCV</span>
         </div>
 
-        <p>A two-wheeled, self-balancing robot simulated in ROS2 and Gazebo. It works like an inverted pendulum, the same principle behind Segways and electric unicycles. An IMU measures the tilt of the body, and a PID controller I wrote from scratch drives the wheels to keep it upright. On top of that, I added keyboard control for driving and a camera with computer vision that detects a track on the ground and steers the robot along it.</p>
+        <div class="project-intro">
+            <img src="../pictures/ros2_self_balancing_robot/final system with frames.PNG" alt="The balancing robot on its track in Gazebo, with the camera view and controller window">
+            <div>
+                <p>A simulated two-wheeled robot that balances like a Segway, using a PID controller I wrote from scratch.</p>
+                <p>It can be driven from the keyboard, and a camera steers it along a track on the ground.</p>
+            </div>
+        </div>
+
+        <div class="glance">
+            <div><strong>90+ min</strong><span>upright, then I stopped timing</span></div>
+            <div><strong>±0.06 rad</strong><span>sway while balancing</span></div>
+            <div><strong>100 Hz</strong><span>tilt measurements</span></div>
+            <div><strong>30 fps</strong><span>track detection</span></div>
+        </div>
+
+        <hr class="divider">
 
         <!-- Add YouTube embed here when the video is up
-        <iframe width="560" height="315" src="https://www.youtube.com/embed/VIDEO_ID" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <iframe class="project-video" src="https://www.youtube.com/embed/VIDEO_ID" title="YouTube video player" frameborder="0" allowfullscreen></iframe>
         -->
 
+        <p class="section-kicker">How it works</p>
+        <h3>Four parts</h3>
+        <div class="feature-grid">
+            <div class="feature">
+                <h4>Robot model</h4>
+                <p>An 80 cm tall body on two wheels, written in Xacro. The high center of mass makes it easier to control.</p>
+            </div>
+            <div class="feature">
+                <h4>Balance controller</h4>
+                <p>An IMU measures the tilt, and the PID controller drives the wheels to bring the body back upright.</p>
+            </div>
+            <div class="feature">
+                <h4>Keyboard control</h4>
+                <p>W/S lean the robot so it drives, A/D turn it. The lean is ramped in small steps to avoid sudden jerks.</p>
+            </div>
+            <div class="feature">
+                <h4>Computer vision</h4>
+                <p>A tilted camera and OpenCV find the black lines, and a P-controller keeps the robot between them.</p>
+            </div>
+        </div>
+
         <hr class="divider">
 
-        <h2>How it works</h2>
-
-        <p><strong>Robot model:</strong> I defined the robot in Xacro. It has an 80 cm tall box body on two differential-drive wheels with a 10 cm radius. A tall body puts the center of mass high, which makes it easier to control. Heavy wheels keep the robot bottom-heavy.</p>
-
-        <p><strong>Balance controller:</strong> The IMU publishes the body's pitch at 100 Hz. The PID node compares it to the setpoint (upright) and sends a corrective velocity to <code>cmd_vel</code>. The node also publishes each P, I and D term on a debug topic, so I could tune the gains live by watching them in rqt_plot.</p>
-
-        <p><strong>Keyboard control:</strong> A small Pygame window reads WASD. W/S shift the balance setpoint by ±0.1 rad, so the robot leans and drives in that direction. A/D rotate it around the z-axis. The setpoint ramps in steps of 0.02 instead of jumping, which keeps the D term from spiking.</p>
-
-        <p><strong>Computer vision:</strong> A camera on the front of the robot is tilted 45° down at the track. An OpenCV node blurs and thresholds each frame to find the black lines at 30 fps. A P-controller then rotates the robot to keep it centered between the lines.</p>
-
-        <hr class="divider">
-
-        <h2>Results</h2>
-
-        <p>The balance controller is very reliable. It kept the robot upright for over 90 minutes, after which I stopped timing, and the sway stayed within about ±0.06 rad. It also recovered from a push that tilted the robot to −0.4 rad, settling back to upright in about 2 seconds.</p>
-
+        <p class="section-kicker">Results</p>
+        <h3>Tuning the balance</h3>
+        <p>The robot recovered from a push that tilted it to −0.4 rad, settling back upright in about 2 seconds.</p>
         <table class="pid-table">
             <tr><th>Kp</th><th>Ki</th><th>Kd</th><th>Recovery</th><th>Notes</th></tr>
             <tr><td>5</td><td>1</td><td>2</td><td>3.1 s</td><td>Main setting used through the project</td></tr>
@@ -69,39 +92,49 @@
             <tr><td>7</td><td>1</td><td>3</td><td>2.1 s</td><td>Fastest, but skittish and unstable</td></tr>
             <tr><td>3</td><td>1</td><td>2</td><td>5.2 s</td><td>Sluggish</td></tr>
         </table>
-
-        <p>The vision system detected the track borders every time and steered well. The robot is not fully autonomous yet, though. Forward driving still comes from the keyboard, and it tends to fall over in the curves.</p>
-
-        <hr class="divider">
-
-        <h2>Challenges</h2>
-
-        <p><strong>Camera breaking the balance:</strong> For a long time the robot could not stay upright with the camera loaded, and Gazebo stuttered. The cause turned out to be the camera being bridged in <code>gz_bridge.yaml</code> even though Gazebo already publishes it, so the topic was published twice. Removing that bridge fixed both the balance and the flickering.</p>
-
-        <p><strong>Competing commands:</strong> Driving and turning at the same time made the robot fall. Each node publishes a full Twist message to <code>cmd_vel</code>, so the last message wins and the balance command gets overwritten. The proper fix is <code>twist_mux</code>: each source publishes on its own topic, and the mux merges them.</p>
-
-        <p><strong>Runaway after a fall:</strong> Once the robot had fallen, the controller kept winding up speed until the simulation crashed or the robot flew off. Saturating the output fixed that.</p>
+        <p>The camera found the track borders every time and steered well. The robot is not fully autonomous yet: forward driving comes from the keyboard, and it tends to fall over in the curves.</p>
 
         <hr class="divider">
 
-        <h2>Next steps</h2>
-        <p>Next on the list:</p>
-        <ul>
-            <li>Add <code>twist_mux</code> so the robot can drive the whole track on its own.</li>
-            <li>Fuse IMU and wheel odometry with an EKF.</li>
-            <li>Add localization (SLAM) so the robot stops drifting.</li>
-            <li>Tune the gains systematically with Ziegler–Nichols.</li>
+        <p class="section-kicker">Problem solving</p>
+        <h3>Why did the camera break the balance?</h3>
+        <div class="callout">
+            <p>With the camera loaded, the robot could not stay upright and Gazebo stuttered. The camera images were being published twice: once by Gazebo itself, and once by a bridge I had set up in <code>gz_bridge.yaml</code>.</p>
+            <p>Removing that bridge fixed both the balance and the flickering.</p>
+        </div>
+        <br>
+        <div class="feature-grid">
+            <div class="feature">
+                <h4>Competing commands</h4>
+                <p>Driving and turning at once made it fall, because each command overwrote the balance command. The proper fix is <code>twist_mux</code>, which is next on the list.</p>
+            </div>
+            <div class="feature">
+                <h4>Runaway after a fall</h4>
+                <p>After a fall, the controller kept speeding up until the simulation crashed. Limiting its output fixed that.</p>
+            </div>
+        </div>
+
+        <hr class="divider">
+
+        <p class="section-kicker">Next steps</p>
+        <h3>Roadmap</h3>
+        <ul class="roadmap">
+            <li class="done">Balancing, keyboard control and track detection</li>
+            <li>Drive the whole track on its own, using <code>twist_mux</code></li>
+            <li>Combine IMU and wheel odometry with an EKF</li>
+            <li>Add localization (SLAM) to stop drifting</li>
+            <li>Tune the gains systematically with Ziegler–Nichols</li>
         </ul>
 
         <hr class="divider">
 
-        <h2>Gallery</h2>
-        <p>Press on the images to view them in full size:</p>
+        <p class="section-kicker">Gallery</p>
+        <h3>Pictures</h3>
+        <p>Click an image to view it full size.</p>
         <div class="project-gallery">
-            <img src="../pictures/ros2_self_balancing_robot/final system with frames.PNG" alt="Balancing robot in Gazebo with the track">
-            <img src="../pictures/ros2_self_balancing_robot/Pid Controller graphed with only p and i.PNG" alt="OpenCV line detection with green contours">
-            <img src="../pictures/ros2_self_balancing_robot/UltimateController RQT.PNG" alt="rqt_plot of the PID terms">
-            
+            <img src="../pictures/ros2_self_balancing_robot/final system with frames.PNG" alt="Balancing robot in Gazebo with the track and line detection">
+            <img src="../pictures/ros2_self_balancing_robot/Pid Controller graphed with only p and i.PNG" alt="Robot in Gazebo next to a live plot of the PID terms">
+            <img src="../pictures/ros2_self_balancing_robot/UltimateController RQT.PNG" alt="Graph of the ROS2 nodes and topics">
         </div>
 
         <hr class="divider">
@@ -132,4 +165,4 @@
     </script>
 
 </body>
-</html>
+</html>
